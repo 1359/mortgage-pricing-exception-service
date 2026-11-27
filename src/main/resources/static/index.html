@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mortgage Pricing Exceptions</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            Mortgage Pricing
+        </div>
+
+        <div class="user-area">
+            <span id="username"></span>
+            <span id="user-role"></span>
+
+            <button id="logout-button"
+                    type="button" hidden>
+                Logout
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="login-section" class="panel">
+            <h1>Mortgage Pricing Exceptions</h1>
+
+            <p>
+                Sign in to manage and review
+                mortgage pricing exception requests.
+            </p>
+
+            <button id="login-button"
+                    type="button"
+                    class="primary">
+                Sign in
+            </button>
+        </section>
+
+        <div id="message"
+             role="status"
+             aria-live="polite"
+             hidden>
+        </div>
+
+        <section id="dashboard" hidden>
+
+            <h1>Pricing Exceptions</h1>
+
+            <p class="subtitle">
+                Manage mortgage pricing requests
+            </p>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Total requests</span>
+                    <strong id="total-count">0</strong>
+                </div>
+
+                <div class="stat-card draft">
+                    <span>Draft</span>
+                    <strong id="draft-count">0</strong>
+                </div>
+
+                <div class="stat-card pending">
+                    <span>Pending</span>
+                    <strong id="pending-count">0</strong>
+                </div>
+
+                <div class="stat-card approved">
+                    <span>Approved</span>
+                    <strong id="approved-count">0</strong>
+                </div>
+
+                <div class="stat-card declined">
+                    <span>Declined</span>
+                    <strong id="declined-count">0</strong>
+                </div>
+
+            </div>
+
+            <section id="create-section"
+                     class="panel" hidden>
+
+                <h2>Create pricing exception</h2>
+
+                <form id="create-form">
+
+                    <label for="mortgage-application">
+                        Mortgage application
+                    </label>
+
+                    <select id="mortgage-application"
+                            required>
+                        <option value="">
+                            Select application
+                        </option>
+                    </select>
+
+                    <label for="discount">
+                        Discount (basis points)
+                    </label>
+
+                    <input id="discount"
+                           type="number"
+                           min="1"
+                           max="100"
+                           step="1"
+                           placeholder="e.g. 25"
+                           required>
+
+                    <label for="reason">
+                        Reason
+                    </label>
+
+                    <textarea id="reason"
+                              rows="4"
+                              maxlength="4000"
+                              placeholder="Enter reason"
+                              required></textarea>
+
+                    <div class="ai-controls">
+
+                        <button id="create-ai-button"
+                                type="button"
+                                class="ai-button">
+                            Run AI assessment
+                        </button>
+
+                        <p class="ai-hint">
+                            Optional: check your justification
+                            before creating the request.
+                        </p>
+
+                    </div>
+
+                    <div id="create-ai-panel"
+                         class="ai-panel"
+                         role="region"
+                         aria-label="Draft AI assessment"
+                         hidden>
+
+                        <h3>AI advisory assessment</h3>
+
+                        <p class="ai-disclaimer">
+                            AI-generated guidance may contain errors.
+                            Review all findings before acting.
+                        </p>
+
+                        <pre id="create-ai-result"
+                             class="ai-result"
+                             aria-live="polite"></pre>
+
+                    </div>
+
+                    <button type="submit"
+                            class="primary">
+                        Create request
+                    </button>
+
+                </form>
+
+            </section>
+
+            <section class="panel">
+
+                <div class="section-header">
+
+                    <h2>Pricing exception requests</h2>
+
+                    <button id="refresh-button"
+                            type="button">
+                        Refresh
+                    </button>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Application</th>
+                                <th>Requested by</th>
+                                <th>Revision</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="requests-table">
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <section id="details-section"
+                     class="panel" hidden>
+
+                <div class="section-header">
+
+                    <h2>Request details</h2>
+
+                    <button id="close-details"
+                            type="button">
+                        Close
+                    </button>
+
+                </div>
+
+                <div id="request-details"></div>
+
+                <div class="ai-controls">
+
+                    <button id="review-ai-button"
+                            type="button"
+                            class="ai-button">
+                        Run AI assessment
+                    </button>
+
+                    <p class="ai-hint">
+                        Analyse the justification of the
+                        displayed request revision.
+                    </p>
+
+                </div>
+
+                <div id="review-ai-panel"
+                     class="ai-panel"
+                     role="region"
+                     aria-label="Request AI assessment"
+                     hidden>
+
+                    <h3>AI advisory assessment</h3>
+
+                    <p id="review-ai-revision"
+                       class="ai-hint"></p>
+
+                    <p class="ai-disclaimer">
+                        This assessment is advisory only.
+                        Final approval or decline remains
+                        with the authorized reviewer.
+                    </p>
+
+                    <pre id="review-ai-result"
+                         class="ai-result"
+                         aria-live="polite"></pre>
+
+                </div>
+
+                <div id="request-actions"
+                     class="actions">
+                </div>
+
+                <form id="revise-form" hidden>
+
+                    <h3>Create new revision</h3>
+
+                    <label for="revise-discount">
+                        Discount (basis points)
+                    </label>
+
+                    <input id="revise-discount"
+                           type="number"
+                           min="1"
+                           max="100"
+                           step="1"
+                           required>
+
+                    <label for="revise-reason">
+                        Reason
+                    </label>
+
+                    <textarea id="revise-reason"
+                              rows="4"
+                              maxlength="4000"
+                              required></textarea>
+
+                    <div class="ai-controls">
+
+                        <button id="revise-ai-button"
+                                type="button"
+                                class="ai-button">
+                            Run AI assessment
+                        </button>
+
+                        <p class="ai-hint">
+                            Check the updated justification
+                            before saving the revision.
+                        </p>
+
+                    </div>
+
+                    <div id="revise-ai-panel"
+                         class="ai-panel"
+                         role="region"
+                         aria-label="Revision AI assessment"
+                         hidden>
+
+                        <h3>AI advisory assessment</h3>
+
+                        <p class="ai-disclaimer">
+                            AI-generated guidance may contain errors.
+                            Review all findings before acting.
+                        </p>
+
+                        <pre id="revise-ai-result"
+                             class="ai-result"
+                             aria-live="polite"></pre>
+
+                    </div>
+
+                    <button type="submit"
+                            class="primary">
+                        Save revision
+                    </button>
+
+                </form>
+
+                <h3>Revision history</h3>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Revision</th>
+                                <th>Discount (bps)</th>
+                                <th>Reason</th>
+                                <th>Created by</th>
+                                <th>Created at</th>
+                                <th>Decision</th>
+                                <th>Reviewed by</th>
+                                <th>Reviewed at</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="history-table">
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Mortgage Pricing Exception Management
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "realm": "pricing",
+  "enabled": true,
+  "displayName": "Mortgage Pricing",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "loginWithEmailAllowed": false,
+  "sslRequired": "external",
+  "accessTokenLifespan": 21600,
+  "roles": {
+    "realm": [
+      {
+        "name": "MANAGER",
+        "description": "Creates and manages pricing exception requests"
+      },
+      {
+        "name": "REVIEWER",
+        "description": "Reviews pricing exception requests"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "pricing-client",
+      "name": "Mortgage Pricing Client",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "rootUrl": "http://localhost:8081",
+      "baseUrl": "http://localhost:8081/index.html",
+      "redirectUris": [
+        "http://localhost:8081/index.html",
+        "https://oauth.pstmn.io/v1/callback"
+      ],
+      "webOrigins": [
+        "http://localhost:8081",
+        "https://oauth.pstmn.io"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:8081/index.html"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "manager",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "Manager",
+      "email": "manager@example.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Manager123!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "MANAGER"
+      ]
+    },
+    {
+      "username": "reviewer",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "Reviewer",
+      "email": "reviewer@example.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Reviewer123!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "REVIEWER"
+      ]
+    }
+  ]
+}

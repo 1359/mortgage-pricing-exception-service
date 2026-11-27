@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - include:
+      file: changes/001-create-mortgage-application.sql
+      relativeToChangelogFile: true
+
+  - include:
+      file: changes/002-insert-demo-mortgage.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/003-create-pricing-exception-request.sql
+      relativeToChangelogFile: true      
+  - include:
+      file: changes/004-create-pricing-exception-revision.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/005-insert-demo-exception-revisions.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/006-insert-second-demo-request.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/007-add-review-fields.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/008-add-revision-review-fields.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/009-add-idempotency-key.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/010-enforce-single-approved-exception.sql
+      relativeToChangelogFile: true      
+  - include:
+      file: changes/011-insert-third-demo-mortgage.sql
+      relativeToChangelogFile: true
